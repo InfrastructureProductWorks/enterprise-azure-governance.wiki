@@ -1,4 +1,4 @@
-# Diagnostics and Monitoring
+# 7. Diagnostics and Monitoring
 
 Best practices for enabling diagnostics:
 
