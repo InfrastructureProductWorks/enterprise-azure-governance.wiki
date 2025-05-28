@@ -1,4 +1,4 @@
-# Just-in-Time (JIT) VM Access
+# 8. Just-in-Time (JIT) VM Access
 
 JIT helps reduce attack surfaces by restricting VM port exposure.
 
