@@ -1,6 +1,4 @@
----
-
-#### 5. 🛡️ **Governance and RBAC**
+#  5. Governance and RBAC
 
 ```markdown
 # Governance and RBAC
