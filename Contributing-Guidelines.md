@@ -1,6 +1,6 @@
 ---
 
-#### 10. 🤝 **Contributing Guidelines**
+ ## 12. Contributing Guidelines
 
 ```markdown
 # Contributing Guidelines
