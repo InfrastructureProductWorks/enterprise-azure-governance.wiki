@@ -1,4 +1,4 @@
-🧠 Programmatic Deployment of Azure Blueprints
+# 11. Programmatic Deployment of Azure Blueprints
 
 Azure Blueprints can be deployed and managed programmatically using:
 
@@ -18,7 +18,7 @@ This enables automated, repeatable, and scalable governance practices for enterp
 
 ---
 
-🛠️ Azure CLI Example
+##  Azure CLI Example
 
 Step 1: Create Blueprint Definition
 
@@ -54,7 +54,7 @@ az blueprint assignment create \
 
 ---
 
-💻 PowerShell Equivalent
+##  PowerShell Equivalent
 
 Connect-AzAccount
 New-AzBlueprint -Name "secure-landing-zone" -Location "eastus" -Description "CCoE Blueprint"
@@ -65,7 +65,7 @@ New-AzBlueprintAssignment -Name "secure-assignment" -BlueprintName "secure-landi
 
 ---
 
-🌐 REST API
+##  REST API
 
 For advanced automation or integration with external platforms, the Azure Blueprints REST API can be used:
 
@@ -75,7 +75,7 @@ Azure Blueprints REST API Reference
 
 ---
 
-🤖 GitHub Actions
+##  GitHub Actions
 
 Refer to the [[CI/CD with GitHub Actions]] page for an end-to-end GitHub Actions pipeline that:
 
@@ -89,7 +89,7 @@ Assigns Blueprints on push
 
 ---
 
-📘 Best Practices
+##  Best Practices
 
 Use service principals with limited scope
 
@@ -103,7 +103,7 @@ Integrate with GitHub Projects or Boards for traceability
 
 ---
 
-🔗 Resources
+##  Resources
 
 Azure Blueprints Docs
 
