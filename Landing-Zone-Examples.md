@@ -1,4 +1,4 @@
-# Landing Zone Examples
+# 6. Landing Zone Examples
 
 This repo includes several starter blueprints for:
 
