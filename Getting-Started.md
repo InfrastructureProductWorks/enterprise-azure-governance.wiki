@@ -23,7 +23,7 @@ az blueprint create --name "starter-kit" --location "eastus"
 
 ---
 
-#### 3. **Blueprint Components**
+# 3. Blueprint Components
 
 ```markdown
 # Blueprint Components
