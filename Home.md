@@ -8,7 +8,7 @@ Here, you'll find everything from basic concepts to real-world implementation pa
 
 ---
 
-## 🔹 Why Blueprints?
+##  Why Blueprints?
 
 Azure Blueprints help enforce organizational standards and compliance through governance-as-code.
 
@@ -21,7 +21,7 @@ They enable you to:
 
 ---
 
-## 📖 Wiki Index
+##  Wiki Index
 
 - [[Getting Started]]
 - [[Blueprint Components]]
