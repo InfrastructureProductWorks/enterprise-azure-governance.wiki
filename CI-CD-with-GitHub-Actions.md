@@ -1,4 +1,4 @@
-# CI/CD with GitHub Actions
+# 4. CI/CD with GitHub Actions
 
 Automate your blueprint deployments using GitHub Actions.
 
