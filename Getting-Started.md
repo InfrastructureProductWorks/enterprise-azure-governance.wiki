@@ -1,4 +1,4 @@
-# Getting Started
+# 2. Getting Started
 
 ## Prerequisites
 
@@ -18,3 +18,23 @@
 az login
 az account set --subscription "<subscription-id>"
 az blueprint create --name "starter-kit" --location "eastus"
+
+
+
+---
+
+#### 3. 🧩 **Blueprint Components**
+
+```markdown
+# Blueprint Components
+
+Each Azure Blueprint includes:
+
+- **Artifacts**:
+  - Role Assignments
+  - Policy Assignments
+  - ARM/Bicep Templates
+  - Resource Groups
+
+- **Definitions**: JSON or Bicep templates
+- **Assignments**: Application of the blueprint to a target scope
