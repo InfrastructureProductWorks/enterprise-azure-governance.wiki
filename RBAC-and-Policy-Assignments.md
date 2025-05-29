@@ -19,3 +19,4 @@ Security and governance are foundational. This section shows how to use **roleAs
 az deployment group create \
   --resource-group governance-rg \
   --template-file ./assignments/roleAssignment.json
+
