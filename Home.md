@@ -1,35 +1,79 @@
+🏠 Home
 
+Enterprise Azure Governance using Template Specs & Deployment Stacks
 
-# Welcome
+Welcome to the official documentation for the GitHub project Enterprise Azure Governance. This wiki provides in-depth, hands-on guidance for using Azure Template Specs and Deployment Stacks to implement modern governance and compliance patterns in enterprise Azure environments.
 
-This wiki is the central guide for mastering Azure Blueprints in a Cloud Center of Excellence (CCoE) environment.
+This resource is built for cloud architects, engineers, and Cloud Center of Excellence (CCoE) teams responsible for deploying secure, scalable, and compliant infrastructure across large organizations.
 
-Here, you'll find everything from basic concepts to real-world implementation patterns designed for large enterprises and government teams.
 
 ---
 
-##  Why Blueprints?
+📚 Wiki Structure
 
-Azure Blueprints help enforce organizational standards and compliance through governance-as-code.
+🔧 Template Specs Overview
 
-They enable you to:
+📦 Deployment Stacks Overview
 
-- Deploy compliant environments at scale
-- Enforce security policies
-- Standardize infrastructure
-- Accelerate cloud adoption through self-service
+🔐 Policy and RBAC Integration
+
+🤖 CI/CD Automation
+
+🚀 Migration from Azure Blueprints
+
+
 
 ---
 
-##  Wiki Index
+✅ What You’ll Learn
 
-- [[Getting Started]]
-- [[Blueprint Components]]
-- [[CI/CD with GitHub Actions]]
-- [[Governance and RBAC]]
-- [[Landing Zone Examples]]
-- [[Diagnostics and Monitoring]]
-- [[Just-in-Time (JIT) VM Access]]
-- [[NSG and Network Security]]
-- [[Programmatic Deployment]]
-- [[Contributing Guidelines]]
+How to write and publish reusable Bicep templates as Template Specs
+
+How to group and manage deployments using Deployment Stacks
+
+Enforcing compliance with Azure Policy and RBAC
+
+Automating infrastructure and policy deployment using GitHub Actions
+
+Migrating from legacy Azure Blueprints to this modern pattern
+
+
+
+---
+
+🚀 Who Should Use This?
+
+Enterprise Cloud Architects
+
+Platform Engineering Teams
+
+Government & Regulated Industry IT Leaders
+
+DevOps and Infrastructure Engineers
+
+Security and Compliance Engineers
+
+
+
+---
+
+👩‍💻 Hands-On Learning Approach
+
+This wiki is designed with a hands-on, learn-by-doing approach. Each section includes:
+
+Explanations and examples
+
+CLI, PowerShell, and Bicep code
+
+Real-world best practices
+
+GitHub-based automation guidance
+
+
+
+---
+
+💬 Get Involved
+
+Have suggestions or improvements? Feel free to fork, clone, and submit pull requests. Contributions from fellow architects and cloud engineers are welcome!
+
