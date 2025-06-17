@@ -1,6 +1,3 @@
-I am unable to directly copy the content to your clipboard. However, I can provide the full markdown text for you to copy easily.
-
-Here is the complete content from the document:
 
 ```markdown
 # 🏗️ IBFT Hyperledger Besu DevTest Lab Setup
