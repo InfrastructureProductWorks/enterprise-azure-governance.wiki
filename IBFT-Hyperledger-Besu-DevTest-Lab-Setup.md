@@ -25,3 +25,152 @@ We’ll cover:
 - **ethers** library:  
   ```bash
   npm install ethers
+
+A DevTest Lab deployed (or a feature branch ready to trigger the GitHub workflow)
+
+devtest-lab/genesis/ folder under version control
+
+1. Generate Validator Accounts
+We create four random Ethereum keypairs and capture their addresses:
+
+Save this as scripts/genValidatorAccounts.js:
+
+js
+Copy
+Edit
+// scripts/genValidatorAccounts.js
+const { Wallet } = require("ethers");
+const fs = require("fs");
+const path = require("path");
+
+const outputDir = path.join(__dirname, "../devtest-lab/genesis/keys");
+fs.mkdirSync(outputDir, { recursive: true });
+
+const accounts = [];
+for (let i = 1; i <= 4; i++) {
+  const w = Wallet.createRandom();
+  accounts.push({ validator:`validator-${i}`, address: w.address });
+  fs.writeFileSync(path.join(outputDir, `validator-${i}.key`), w.privateKey);
+}
+
+fs.writeFileSync(
+  path.join(outputDir, "validatorAccounts.json"),
+  JSON.stringify(accounts, null, 2)
+);
+
+console.log("✅ Generated 4 validator keypairs in:", outputDir);
+Run the script:
+
+bash
+Copy
+Edit
+node scripts/genValidatorAccounts.js
+Inspect
+
+Four files:
+
+pgsql
+Copy
+Edit
+devtest-lab/genesis/keys/validator-1.key
+… validator-4.key  
+devtest-lab/genesis/keys/validatorAccounts.json
+Copy the four address values from validatorAccounts.json for the next step.
+
+2. Create chainConfig.json
+Version your chain configuration for Besu’s operator:
+
+jsonc
+Copy
+Edit
+// devtest-lab/genesis/chainConfig.json
+{
+  "chainId": 10,
+  "networkId": 10,
+  "ibft2": {
+    "blockPeriodSeconds": 2,
+    "epochLength": 30000,
+    "requestTimeoutSeconds": 4
+  },
+  "gasLimit": "0x1C9C380",
+  "difficulty": "0x1",
+  "alloc": {
+    "0xADDR1": { "balance": "0x1000000000000000000000000" },
+    "0xADDR2": { "balance": "0x1000000000000000000000000" },
+    "0xADDR3": { "balance": "0x1000000000000000000000000" },
+    "0xADDR4": { "balance": "0x1000000000000000000000000" }
+  },
+  "validators": [
+    "0xADDR1",
+    "0xADDR2",
+    "0xADDR3",
+    "0xADDR4"
+  ]
+}
+Replace 0xADDRn with the addresses from your manifest.
+
+3. Generate the Locked-down genesis.json
+Use Besu’s operator command to produce your genesis and nodekeys:
+
+bash
+Copy
+Edit
+besu operator generate-blockchain-config \
+  --config-file devtest-lab/genesis/chainConfig.json \
+  --to          devtest-lab/genesis/output
+Output folder devtest-lab/genesis/output/ will contain:
+
+genesis.json
+
+nodekey-validator-0
+
+nodekey-validator-1
+
+nodekey-validator-2
+
+nodekey-validator-3
+
+4. Clean Up & Version
+Move the artifacts into your repo and remove temp files:
+
+bash
+Copy
+Edit
+# Move into versioned folders
+mv devtest-lab/genesis/output/genesis.json   devtest-lab/genesis/genesis.json
+mv devtest-lab/genesis/output/nodekey-*      devtest-lab/genesis/keys/
+
+# Clean up
+rm -rf devtest-lab/genesis/output
+
+# Stage & commit
+git add devtest-lab/genesis
+git commit -m "🔒 Lock down IBFT genesis.json with real validator addresses and nodekeys"
+git push
+Final devtest-lab/genesis/ should look like:
+
+pgsql
+Copy
+Edit
+genesis/
+├── chainConfig.json
+├── genesis.json
+└── keys/
+    ├ validator-1.key
+    ├ validator-2.key
+    ├ validator-3.key
+    ├ validator-4.key
+    └ validatorAccounts.json
+5. Deploy & Validate
+Dry-run your Bicep:
+
+bash
+Copy
+Edit
+az deployment group validate \
+  --resource-group $DEVTEST_LAB_RG \
+  --template-file devtest-lab/blockchain-devtestlab-environment.bicep \
+  --parameters @devtest-lab/parameters/blockchain-env.parameters.json
+Trigger the Deploy Blockchain DevTest Lab GitHub Action.
+
+Verify your four validator VMs, two RPC/API nodes, and two bootnodes come up and join the IBFT network.
